@@ -2,20 +2,24 @@ import { Dropdown } from "@heroui/react";
 import useNotifications from "../../shared/Hooks/NotificationsHooks/useNotifications";
 import type { INotification } from "../../interfaces/notification";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
+import { Link } from "react-router-dom";
 
 export default function NotificationsDropdown({ children, isOpen, onOpenChange }: { children: ReactNode, isOpen: boolean, onOpenChange: Dispatch<SetStateAction<boolean>> }) {
     const { notifications, markSingleNotification } = useNotifications()
+
     return (
-        <Dropdown isOpen={isOpen} onOpenChange={onOpenChange}>
+        <Dropdown isOpen={isOpen} onOpenChange={onOpenChange} >
             <Dropdown.Trigger>
                 {children}
             </Dropdown.Trigger>
-            <Dropdown.Popover>
+            <Dropdown.Popover className="p-1"
+                placement="end top" offset={-100} crossOffset={120}
+            >
                 <Dropdown.Menu onAction={(key) => markSingleNotification(String(key))}>
                     {notifications?.map((notification: INotification) =>
                         <Dropdown.Item key={notification._id} id={notification._id}>
                             <div
-                                className={`flex w-full items-center gap-3 rounded-xl p-3 transition hover:bg-primary/10 ${!notification.isRead ? "bg-primary/5" : ""
+                                className={`flex items-center gap-3 rounded-xl p-3 w-75 transition hover:bg-primary/10 ${!notification.isRead ? "bg-primary/5" : ""
                                     }`}
                             >
                                 <img
@@ -29,13 +33,15 @@ export default function NotificationsDropdown({ children, isOpen, onOpenChange }
                                         <span className="font-semibold">
                                             {notification.actor.name}
                                         </span>{" "}
-                                        {notification.type === "like"
+                                        {notification.type === "like_post"
                                             ? "liked your post"
-                                            : notification.type === "comment"
+                                            : notification.type === "comment_post"
                                                 ? "commented on your post"
-                                                : notification.type === "follow"
+                                                : notification.type === "follow_user"
                                                     ? "started following you"
-                                                    : notification.type}
+                                                    : notification.type === "share_post"
+                                                        ? "shared your post"
+                                                        : notification.type}
                                     </p>
 
                                     <p className="mt-1 text-xs text-paragraph">
@@ -48,8 +54,15 @@ export default function NotificationsDropdown({ children, isOpen, onOpenChange }
                                 )}
                             </div>
                         </Dropdown.Item>)}
-
                 </Dropdown.Menu>
+                <div className="border-t border-divider p-2">
+                    <Link to={"/notifications"}
+                        onClick={() => { onOpenChange(false); }}
+                        className="flex justify-center rounded-lg py-2 px-3 text-sm font-semibold text-primary transition hover:bg-primary/10"
+                    >
+                        View all notifications
+                    </Link>
+                </div>
             </Dropdown.Popover>
         </Dropdown >
     );

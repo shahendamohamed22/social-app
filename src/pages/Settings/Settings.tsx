@@ -5,7 +5,7 @@ export default function Settings() {
 
     return (
         <>
-            <title>Loop | Settings</title>
+            <title>Settings | Loop</title>
             <div className="mx-auto w-full max-w-3xl sm:px-6">
                 {/* Page Header */}
                 <div className="mb-6">

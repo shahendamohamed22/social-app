@@ -26,7 +26,7 @@ function Navbar() {
   return (
     <>
       <nav className="sticky top-0 z-40 py-2 w-full border-b border-border bg-background/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5">
+        <div className="mx-auto flex h-16 items-center justify-between gap-6 px-2 xl:px-7">
 
           {/* Logo */}
           <Link to="/" className="flex shrink-0 items-center ">
@@ -59,7 +59,6 @@ function Navbar() {
                 {Number(notificationNumber) > 0 && <span className="absolute -right-1.5 -top-1.5 flex items-center justify-center text-xs font-bold rounded-full size-5 bg-red-500 ring-2 ring-background text-input" >{notificationNumber}</span>}
 
               </div>
-
             </NotificationsDropdown>
 
 

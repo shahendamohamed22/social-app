@@ -63,7 +63,7 @@ export default function PostCard({ post }: { post: IPost }) {
                 <PostActions post={post} />
 
                 {/* comments*/}
-                {post.topComment && <div className="mt-4 border-t border-primary/10 pt-4 p-4" >
+                {post.topComment && <div className="border-t border-primary/10 pt-4 p-4" >
                     {/* Main Comment */}
                     <div className="flex items-start gap-3">
                         <img

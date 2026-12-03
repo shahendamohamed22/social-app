@@ -16,16 +16,29 @@ export default function useNotifications() {
         select: (data) => data.data.data.unreadCount,
     })
 
+    
     // GET ALL NOTIFICATIONS
     function allNotifications() {
-        return api.get("notifications?unread=false&page=1&limit=10")
+        return api.get("notifications")
+    }
+
+    const { data: allnotifications, isLoading: allnotificationsIsLoading } = useQuery({
+        queryKey: ['allNotifications'],
+        queryFn: allNotifications,
+        select: (data) => data.data.data.notifications
+    })
+
+    // GET FIRST 10 
+    function Notifications() {
+        return api.get("notifications?page=1&limit=7")
     }
 
     const { data: notifications, isLoading: notificationsIsLoading } = useQuery({
         queryKey: ['Notifications'],
-        queryFn: allNotifications,
+        queryFn: Notifications,
         select: (data) => data.data.data.notifications
     })
+
 
     // MARK ONE NOTIFICATION 
     function markOneNotification(notificationId: string) {
@@ -55,7 +68,7 @@ export default function useNotifications() {
 
 
     return {
-        notificationNumber, isLoading, notifications, notificationsIsLoading
+        notificationNumber, isLoading, notifications, notificationsIsLoading , allnotifications , allnotificationsIsLoading
         , markSingleNotification, markOneNotificationPending, markNotifications, markAllNotificationPending
     }
 }

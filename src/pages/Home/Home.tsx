@@ -6,7 +6,7 @@ export default function Home() {
 
   return (
     <>
-      <div className="grid grid-cols-12 gap-5 xl:gap-15">
+      <div className="grid grid-cols-12 gap-5 xl:gap-10">
         <section className="col-span-3 hidden xl:block">
           <h3 className="text-xl font-bold text-heading mb-4">
             People you may know

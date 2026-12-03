@@ -38,7 +38,7 @@ export default function Profile() {
 
   return (
     <>
-      <title>{`Loop | ${profile.name}`}</title>
+      <title>{`${profile.name} | Loop`}</title>
       <div className="mx-auto w-full max-w-7xl ">
         <div className="grid grid-cols-1 items-start gap-6 profile-BP:grid-cols-12">
 

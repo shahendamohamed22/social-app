@@ -60,7 +60,7 @@ export default function PostDetilsCard({ post }: { post: IPost }) {
     return (
         <>
             <article className="mb-3 overflow-hidden rounded-2xl border border-primary/10 bg-card shadow-sm">
-                <div className="flex h-[calc(100vh-100px)] flex-col sm:flex-row">
+                <div className="flex h-[calc(100vh-100px)]">
 
                     {/* Left Side - Scrollable */}
                     <div className="  min-w-0 flex-1 overflow-y-auto px-4 pt-4">
@@ -155,7 +155,7 @@ export default function PostDetilsCard({ post }: { post: IPost }) {
 
                     {/* Right Side - Image */}
                     {post.image && (
-                        <div className="hidden profile-BP:block h-64 shrink-0 bg-background sm:sticky sm:top-0 sm:h-[calc(100vh-100px)] sm:w-[42%]">
+                        <div className="hidden profile-BP:block px-7 h-64 shrink-0 bg-background sm:sticky sm:top-0 sm:h-[calc(100vh-100px)] sm:w-[42%]">
                             <img
                                 src={post.image}
                                 alt="Post"

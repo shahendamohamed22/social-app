@@ -32,7 +32,7 @@ export default function Sidebar() {
   }
 
   return (
-    <aside className="sticky top-20 h-fit w-full rounded-2xl border border-primary/10 bg-card p-4 text-right shadow-sm">
+    <aside className="sticky top-25 h-fit w-full rounded-2xl border border-primary/10 bg-card p-4 shadow-sm ">
       {/* Profile */}
       <NavLink to="/profile" className={({ isActive }) =>
         `group flex items-center gap-3 rounded-xl p-3 transition-colors ${isActive
@@ -72,8 +72,8 @@ export default function Sidebar() {
               }`
             }
           >
-            <span className="flex-1">{title}</span>
             <Icon size={20} className="shrink-0" />
+            <span className="flex-1">{title}</span>
             <FiChevronRight
               size={15}
               className="opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100"
@@ -85,13 +85,12 @@ export default function Sidebar() {
       <div className="my-4 border-t border-primary/10" />
 
       {/* Logout */}
-      <button
-        type="button"
+      <button type="button"
         onClick={handleLogout}
-        className="pr-9 justify-end flex w-full items-center gap-3 rounded-xl bg-transparent px-3 py-3 text-sm font-medium text-red-500 shadow-none transition-colors hover:bg-red-500/10"
+        className="flex items-center w-full gap-3 rounded-xl px-3 py-3 text-sm font-medium text-red-500 shadow-none transition-colors hover:bg-red-500/10"
       >
-        <span>Log out</span>
         <FiLogOut size={20} />
+        <span>Log out</span>
       </button>
     </aside>
   );

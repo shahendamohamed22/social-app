@@ -9,7 +9,7 @@ export default function Saved() {
 
     return (
         <>
-            <title>Loop | Saved posts</title>
+            <title>Saved posts | Loop</title>
             <div className="mx-auto max-w-7xl space-y-4 ">
                 <div className="mb-6">
                     <h2 className="text-2xl font-bold text-heading">

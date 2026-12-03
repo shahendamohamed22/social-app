@@ -26,6 +26,7 @@ export default function useInvalidateQueries() {
 
     function invalidateNotifications() {
         client.invalidateQueries({ queryKey: ["Notifications"] })
+        client.invalidateQueries({ queryKey: ["allNotifications"] })
         client.invalidateQueries({ queryKey: ["NotificationCount"] })
     }
 

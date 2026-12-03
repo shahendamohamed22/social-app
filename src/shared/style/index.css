@@ -22,7 +22,7 @@
   /* Input backgrounds */
   --color-input: #F8F7FF;
   
-  --breakpoint-profile-BP: 950px;
+  --breakpoint-profile-BP: 1000px;
 }
 
 .dark {
@@ -64,4 +64,8 @@
 
 body {
   @apply bg-background
+}
+
+button{
+  cursor: pointer;
 }

@@ -6,7 +6,7 @@ export default function useFeedPosts() {
 
     // FEEDS POSTS 
     function getPosts() {
-        return api.get("posts?limit=20")
+        return api.get("posts")
     }
 
     const { isLoading: feedsIsLoading, data: feeds, isError } = useQuery({
