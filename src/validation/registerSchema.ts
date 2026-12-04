@@ -4,11 +4,12 @@ export const registerSchema = z.object({
    name: z.string().trim()
       .min(1, "Please enter your full name")
       .min(3, "Name must be at least 3 characters")
-      .max(20, "Name must not exceed 20 characters"),
+      .max(50, "Name must not exceed 50 characters"),
 
    username: z.string().trim().min(1, "username is required")
-      .min(3, "Name must be at least 3 characters")
-      .max(20, "Name must not exceed 20 characters"),
+      .min(3, "username must be at least 3 characters")
+      .max(30, "username must not exceed 30 characters")
+      .regex(/^[a-z0-9_]{3,30}$/, "Please use lowercase letters, numbers, and _ only."),
 
    email: z.email("Please enter a valid email"),
 

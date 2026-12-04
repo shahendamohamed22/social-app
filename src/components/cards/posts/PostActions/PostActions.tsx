@@ -25,7 +25,7 @@ export default function PostActions({ post }: IPostCardProps) {
     function handleSharePost(postId: string, body: string) {
         sharePost({ postId, body }, {
             onSuccess: () => {
-                toast.success("Post is Shared")
+                toast.success("Post is shared successfully")
                 setIsShare(false);
                 setShareBody("");
             },

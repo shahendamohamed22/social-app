@@ -77,8 +77,8 @@ export default function ChangePassword() {
                                         className="w-full rounded-xl border border-primary/15 bg-background px-4 py-3 text-sm text-heading outline-none transition placeholder:text-paragraph focus:border-primary" />
                                     <button type="button"
                                         onClick={() => setHidePassword(!hidePassword)}>
-                                        {hidePassword ? <FaRegEye size={25} className="absolute top-2.5 right-3 text-paragraph" />
-                                            : <FaRegEyeSlash size={25} className="absolute top-2.5 right-3 text-paragraph" />}
+                                        {hidePassword ? <FaRegEye size={25} className="absolute top-1/2 -translate-y-1/2  right-3 text-paragraph" />
+                                            : <FaRegEyeSlash size={25} className="absolute top-1/2 -translate-y-1/2  right-3 text-paragraph" />}
                                     </button>
                                 </div>
                                 {errors.password && <p className="text-red-500 mt-1">{errors.password.message}</p>}
@@ -95,8 +95,8 @@ export default function ChangePassword() {
                                         className="w-full rounded-xl border border-primary/15 bg-background px-4 py-3 text-sm text-heading outline-none transition placeholder:text-paragraph focus:border-primary" />
                                     <button type="button"
                                         onClick={() => setHideNewPassword(!hideNewPassword)}>
-                                        {hideNewPassword ? <FaRegEye size={25} className="absolute top-2.5 right-3 text-paragraph" />
-                                            : <FaRegEyeSlash size={25} className="absolute top-2.5 right-3 text-paragraph" />}
+                                        {hideNewPassword ? <FaRegEye size={25} className="absolute top-1/2 -translate-y-1/2  right-3 text-paragraph" />
+                                            : <FaRegEyeSlash size={25} className="absolute top-1/2 -translate-y-1/2  right-3 text-paragraph" />}
                                     </button>
                                 </div>
                                 {errors.newPassword && <p className="text-red-500 mt-1">{errors.newPassword.message}</p>}

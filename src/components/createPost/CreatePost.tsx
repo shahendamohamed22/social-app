@@ -41,7 +41,7 @@ export default function CreatePost({ isEdit, setIsEdit, post }: ICratePostProps)
                     setPostPhoto(null)
                     setPostText("")
                     setIsEdit?.(false)
-                    toast.success("Post is updated")
+                    toast.success("Post is updated successfully")
                 }
             });
         } else {
@@ -49,7 +49,7 @@ export default function CreatePost({ isEdit, setIsEdit, post }: ICratePostProps)
                 onSuccess: () => {
                     setPostPhoto(null)
                     setPostText("")
-                    toast.success("Post is created")
+                    toast.success("Post is created successfully")
                 }
             });
         }

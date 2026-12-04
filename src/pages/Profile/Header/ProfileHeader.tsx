@@ -24,7 +24,7 @@ export default function ProfileHeader({ profile, isFollow, isMyProfile }: IProfi
 
         uploadPhoto(formData, {
             onSuccess: () => {
-                toast.success("Profile photo is updated")
+                toast.success("Profile photo is updated successfully")
             }
         })
     }

@@ -18,7 +18,7 @@ export default function CommentActions({ comment }: { comment: IComment }) {
     function handleDeletePost() {
         deleteComment({ postId: comment.post, commentId: comment._id }, {
             onSuccess: () => {
-                toast.success("Comment is deleted")
+                toast.success("Comment is deleted successfully")
             }
         })
 

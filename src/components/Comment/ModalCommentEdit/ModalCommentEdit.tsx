@@ -37,7 +37,7 @@ export default function ModalCommentEdit({ comment, changeIsOpened }: { comment:
                 setPreviewCommentPhoto("")
                 changeIsOpened(false)
 
-                toast.success("Comment is updated")
+                toast.success("Comment is updated successfully")
             },
 
             onError: (error) => {

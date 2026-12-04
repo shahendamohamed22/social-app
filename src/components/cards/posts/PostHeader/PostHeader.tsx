@@ -21,7 +21,7 @@ export default function PostHeader({ post }: IPostCardProps) {
 
         deletePost(post._id, {
             onSuccess: () => {
-                toast.success("Post is deleted")
+                toast.success("Post is deleted successfully")
             }
         })
 

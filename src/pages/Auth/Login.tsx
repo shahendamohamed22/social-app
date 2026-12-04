@@ -76,15 +76,15 @@ export default function Login() {
           </label>
 
           <div className="relative">
-            <input className="input-field px-4 py-1.5"
+            <input className="input-field px-4 py-1.5 pr-12"
               {...register("password")}
               type={hidePassword ? "password" : "text"}
               placeholder="Create a password"
             />
             <button type="button"
               onClick={() => setHidePassword(!hidePassword)}>
-              {hidePassword ? <FaRegEye size={25} className="absolute top-2.5 right-3 text-paragraph" />
-                : <FaRegEyeSlash size={25} className="absolute top-2.5 right-3 text-paragraph" />}
+              {hidePassword ? <FaRegEye size={25} className="absolute top-1/2 -translate-y-1/2 right-3 text-paragraph" />
+                : <FaRegEyeSlash size={25} className="absolute top-1/2 -translate-y-1/2  right-3 text-paragraph" />}
             </button>
           </div>
           {errors.password && <p className="text-red-500 mt-1">{errors.password.message}</p>}

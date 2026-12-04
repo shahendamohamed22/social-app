@@ -28,7 +28,7 @@ export default function CommentItem({ comment, postId }: { comment: IComment, po
 
         createReply({ postId, formdata, commentId }, {
             onSuccess: () => {
-                toast.success("reply is created")
+                toast.success("reply is created successfully")
                 setReply("")
             }
         });

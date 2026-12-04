@@ -43,7 +43,7 @@ export default function PostDetilsCard({ post }: { post: IPost }) {
 
         addComment({ postId, formdata }, {
             onSuccess: (response) => {
-                toast.success("comment is created")
+                toast.success("comment is created successfully")
                 console.log(response);
                 setComment("")
                 setCommentPhoto(null)
@@ -60,7 +60,7 @@ export default function PostDetilsCard({ post }: { post: IPost }) {
     return (
         <>
             <article className="mb-3 overflow-hidden rounded-2xl border border-primary/10 bg-card shadow-sm">
-                <div className="flex h-[calc(100vh-100px)]">
+                <div className="flex h-[calc(100vh-140px)]">
 
                     {/* Left Side - Scrollable */}
                     <div className="  min-w-0 flex-1 overflow-y-auto px-4 pt-4">
