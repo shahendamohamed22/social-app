@@ -13,8 +13,8 @@ export default function PostCard({ post }: { post: IPost }) {
     const [isLikesModalOpen, setIsLikesModalOpen] = useState(false)
     const { checkProfile, isMyProfile } = useCheckMyProfile()
     useEffect(() => {
-        checkProfile(post._id)
-    }, [checkProfile, post._id]);
+        checkProfile(post.user._id)
+    }, [checkProfile, post.user._id]);
 
     return (
         <>

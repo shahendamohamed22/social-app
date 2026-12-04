@@ -79,7 +79,7 @@ export default function CommentItem({ comment, postId }: { comment: IComment, po
                                             `${comment.repliesCount} replies` : "1 reply"}
                             </button>
                             <button className={`ml-3 mt-2 text-xs font-semibold ${likeCommentIsSuccess ? "text-primary" : "text-paragraph"}  transition hover:text-primary`}
-                                onClick={() => {likeComment(comment._id); console.log(comment);
+                                onClick={() => {likeComment(comment._id);
                                 }}>
                                 {likeCommentIsSuccess ? "Liked" : "Like"} 
                             </button>

@@ -9,7 +9,8 @@ export default function useUserProfile(userId : string | undefined) {
     const { data: userData } = useQuery({
         queryKey: ["userProfile", userId],
         queryFn: getUserProfile,
-        select: (data) => data.data.data
+        select: (data) => data.data.data,
+        enabled: !!userId
     });
 
     return {userData}

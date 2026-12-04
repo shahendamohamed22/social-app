@@ -1,13 +1,13 @@
 import type { ISuggestion } from "../../../interfaces/suggestion";
 import { IoMdArrowForward } from "react-icons/io";
 import { Link } from "react-router-dom";
-import { Skeleton } from "@heroui/react";
+import { Skeleton, toast } from "@heroui/react";
 import useGetSuggestions from "../../../shared/Hooks/useGetSuggestions";
 import SuggestionCard from "../../../components/cards/suggestion/SuggestionCard";
 
 export default function Suggestions() {
 
-  const {isLoading , suggestions} = useGetSuggestions()
+  const { isLoading, suggestions, isError } = useGetSuggestions()
 
   if (isLoading) {
     return [0, 1, 2, 3].map((i) => <div key={i} className="flex items-center gap-4 mt-4 p-3 bg-card rounded-2xl">
@@ -19,10 +19,14 @@ export default function Suggestions() {
     </div>)
   }
 
+  if (isError) {
+    toast.danger("Something went wrong")
+  }
+
   return (
     <>
-      {suggestions.slice(0, 4).map((suggestion: ISuggestion) =>
-      <SuggestionCard key={suggestion._id} suggestion={suggestion} />)}
+      {suggestions?.slice(0, 4).map((suggestion: ISuggestion) =>
+        <SuggestionCard key={suggestion._id} suggestion={suggestion} />)}
 
       <Link to={"/suggestions"} className="btn-secondary rounded-full flex gap-2 items-center mt-3 group w-fit">
         See all suggestions <IoMdArrowForward className="group-hover:translate-x-1 transition-all" />

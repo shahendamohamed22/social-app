@@ -31,7 +31,6 @@ export default function PostDetilsCard({ post }: { post: IPost }) {
 
     function handleSend() {
         const formdata = new FormData();
-        console.log(commentBody);
 
         if (commentBody.trim()) {
             formdata.append("content", commentBody);
@@ -42,9 +41,8 @@ export default function PostDetilsCard({ post }: { post: IPost }) {
         }
 
         addComment({ postId, formdata }, {
-            onSuccess: (response) => {
+            onSuccess: () => {
                 toast.success("comment is created successfully")
-                console.log(response);
                 setComment("")
                 setCommentPhoto(null)
                 setPreviewCommentphoto(null)

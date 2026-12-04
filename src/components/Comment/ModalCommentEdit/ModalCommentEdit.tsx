@@ -40,8 +40,7 @@ export default function ModalCommentEdit({ comment, changeIsOpened }: { comment:
                 toast.success("Comment is updated successfully")
             },
 
-            onError: (error) => {
-                console.log(error);
+            onError: () => {
                 toast.danger("Failed to update comment");
             },
 

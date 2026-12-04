@@ -12,7 +12,8 @@ export default function useFeedPosts() {
     const { isLoading: feedsIsLoading, data: feeds, isError } = useQuery({
         queryKey: ["feeds"],
         queryFn: getPosts,
-        select: (data) => data?.data.data.posts
+        select: (data) => data?.data.data.posts,
+        
     })
 
 

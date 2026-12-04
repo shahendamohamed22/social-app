@@ -8,12 +8,12 @@ export default function useUserPosts(userId: string | undefined) {
         return api.get(`users/${userId}/posts`)
     }
 
-    const { data: posts, isLoading: postIsLoading } = useQuery({
+    const { data: posts, isLoading: postIsLoading , isError } = useQuery({
         queryKey: ["posts", userId],
         queryFn: getUserPosts,
         select: (data) => data?.data.data.posts,
         enabled: !!userId
     })
 
-    return { posts, postIsLoading }
+    return { posts, postIsLoading , isError }
 }

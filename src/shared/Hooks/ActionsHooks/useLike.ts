@@ -1,9 +1,11 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "../../api/axiosRequest";
 import useInvalidateQueries from "../InvalidQueries/InvalidQueries";
 
 export default function useLike(postId: string) {
     const { invalidatePosts, invalidateComments } = useInvalidateQueries()
+
+    const client = useQueryClient()
 
     function likePost() {
         return api.put(`posts/${postId}/like`)
@@ -12,18 +14,8 @@ export default function useLike(postId: string) {
         mutationFn: likePost,
         onSuccess: () => {
             invalidatePosts(postId)
+            client.invalidateQueries({ queryKey: ['likes', postId] })
         }
-    })
-
-
-    function getPostsLikes() {
-        return api.get(`/posts/${postId}/likes`)
-    }
-
-    const { data: postLikes, isLoading: postLikesLoading } = useQuery({
-        queryKey: ['likes', postId],
-        queryFn: getPostsLikes,
-        select: (data) => data.data.data.likes
     })
 
     function likeComm(commentId: string) {
@@ -37,5 +29,5 @@ export default function useLike(postId: string) {
         }
     })
 
-    return { like, likeIsPending, likeIsSuccess, postLikes, postLikesLoading, likeComment, likeCommentIsSuccess }
+    return { like, likeIsPending, likeIsSuccess, likeComment, likeCommentIsSuccess }
 }

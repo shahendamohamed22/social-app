@@ -60,7 +60,6 @@ export default function PostActions({ post }: IPostCardProps) {
                 <button
                     type="button"
                     onClick={() => {
-                        // sharePost(post._id);
                         setIsShare(true)
                     }}
                     className="flex min-w-0 flex-1 items-center justify-center gap-2 rounded-xl bg-transparent px-2 py-3 text-sm font-medium text-paragraph transition hover:bg-primary/10 hover:text-primary"

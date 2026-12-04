@@ -1,18 +1,12 @@
 import PostCard from "../../../components/cards/posts/PostCard";
 import type { IPost } from "../../../interfaces/post";
-import { Skeleton } from "@heroui/react";
-import { useContext } from "react";
-import { authContext } from "../../../shared/context/AuthContext/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { Skeleton, toast } from "@heroui/react";
 import CreatePost from "../../../components/createPost/CreatePost";
 import useFeedPosts from "../../../shared/Hooks/PostHooks/useFeedPosts";
 
 export default function Feeds() {
 
-    const { feeds, feedsIsLoading, isError } = useFeedPosts();
-    const { logout } = useContext(authContext)
-    const navigate = useNavigate()
-
+    const { feeds, feedsIsLoading , isError} = useFeedPosts();
     if (feedsIsLoading) {
         return [1, 2, 3].map((i) => <div key={i} className="mb-3 space-y-4 rounded-2xl bg-card p-4">
             <div className="flex items-center gap-3">
@@ -34,8 +28,7 @@ export default function Feeds() {
     }
 
     if (isError) {
-        logout()
-        navigate("/auth/login");
+        toast.danger("Something went wrong")
     }
 
     return (
@@ -43,7 +36,7 @@ export default function Feeds() {
             <section className="mb-4">
                 <CreatePost />
             </section>
-            {feeds.map((post: IPost) => <PostCard key={post._id} post={post} />)}
+            {feeds?.map((post: IPost) => <PostCard key={post._id} post={post} />)}
         </>
     )
 }

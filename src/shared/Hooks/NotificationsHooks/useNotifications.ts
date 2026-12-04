@@ -1,9 +1,12 @@
 import { useMutation, useQuery } from "@tanstack/react-query"
 import api from "../../api/axiosRequest"
 import useInvalidateQueries from "../InvalidQueries/InvalidQueries"
+import { useContext } from "react"
+import { authContext } from "../../context/AuthContext/AuthContext"
 
 export default function useNotifications() {
     const { invalidateNotifications } = useInvalidateQueries()
+    const { token } = useContext(authContext)
 
     // GET UNREAD NUMBER 
     function unreadNotifications() {
@@ -14,9 +17,10 @@ export default function useNotifications() {
         queryKey: ['NotificationCount'],
         queryFn: unreadNotifications,
         select: (data) => data.data.data.unreadCount,
+        enabled: !!token
     })
 
-    
+
     // GET ALL NOTIFICATIONS
     function allNotifications() {
         return api.get("notifications")
@@ -25,7 +29,8 @@ export default function useNotifications() {
     const { data: allnotifications, isLoading: allnotificationsIsLoading } = useQuery({
         queryKey: ['allNotifications'],
         queryFn: allNotifications,
-        select: (data) => data.data.data.notifications
+        select: (data) => data.data.data.notifications,
+        enabled: !!token
     })
 
     // GET FIRST 10 
@@ -36,7 +41,8 @@ export default function useNotifications() {
     const { data: notifications, isLoading: notificationsIsLoading } = useQuery({
         queryKey: ['Notifications'],
         queryFn: Notifications,
-        select: (data) => data.data.data.notifications
+        select: (data) => data.data.data.notifications,
+        enabled: !!token
     })
 
 
@@ -48,7 +54,7 @@ export default function useNotifications() {
     const { mutate: markSingleNotification, isPending: markOneNotificationPending } = useMutation({
         mutationKey: ['markNotifications'],
         mutationFn: markOneNotification,
-          onSuccess: () => {
+        onSuccess: () => {
             invalidateNotifications()
         }
     })
@@ -68,7 +74,7 @@ export default function useNotifications() {
 
 
     return {
-        notificationNumber, isLoading, notifications, notificationsIsLoading , allnotifications , allnotificationsIsLoading
+        notificationNumber, isLoading, notifications, notificationsIsLoading, allnotifications, allnotificationsIsLoading
         , markSingleNotification, markOneNotificationPending, markNotifications, markAllNotificationPending
     }
 }

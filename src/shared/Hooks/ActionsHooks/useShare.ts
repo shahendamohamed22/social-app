@@ -7,13 +7,14 @@ export default function useShare() {
     const { invalidatePosts } = useInvalidateQueries()
 
     function share({ postId, body }: { postId: string, body: string }) {
-        return api.post(`posts/${postId}/share`, { body })
+        const trimmed = body.trim()
+        return api.post(`posts/${postId}/share`, trimmed ? { body: trimmed } : {})
     }
 
     const { mutate: sharePost, isPending: shareIsPending } = useMutation({
         mutationFn: share,
         onSuccess: (_,{postId}) => {
-            toast.success("Post is shared")
+            toast.success("Post is shared successfully")
             invalidatePosts(postId)
         },
     })

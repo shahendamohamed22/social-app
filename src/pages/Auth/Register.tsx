@@ -3,13 +3,13 @@ import type { IRegister } from "../../interfaces/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerSchema } from "../../validation/registerSchema";
 import { registerDefaultValues } from "../../defaultValues/defaultValues";
-import axios, { isAxiosError } from "axios";
-import base_Url from "../../shared/api/baseURL";
+import { isAxiosError } from "axios";
 import { Spinner, toast } from "@heroui/react";
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { authContext } from "../../shared/context/AuthContext/AuthContext";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
+import api from "../../shared/api/axiosRequest";
 
 export default function Register() {
   const [hidePassword, setHidePassword] = useState<boolean>(true)
@@ -30,7 +30,7 @@ export default function Register() {
 
     try {
       setIsLoading(true);
-      const { data } = await axios.post(`${base_Url}users/signup`, formData)
+      const { data } = await api.post(`users/signup`, formData)
 
       toast.success(data.message);
       login(data.data.token)
@@ -41,7 +41,6 @@ export default function Register() {
 
     } catch (error) {
       if (isAxiosError(error)) {
-        console.log(error.response, "error");
         toast.danger(error.response?.data.message)
       }
     } finally {
@@ -63,6 +62,7 @@ export default function Register() {
 
           <input className="input-field px-4 py-1.5"
             {...register("name")}
+            id="name"
             placeholder="Enter your full name"
           />
           {errors.name && <p className="text-red-500 mt-1">{errors.name.message}</p>}
@@ -75,6 +75,7 @@ export default function Register() {
 
           <input className="input-field px-4 py-1.5"
             type="text"
+            id="username"
             {...register("username")}
             placeholder="Choose a username"
           />
@@ -89,6 +90,7 @@ export default function Register() {
 
           <input className="input-field px-4 py-1.5"
             type="email"
+            id="email"
             {...register("email")}
             placeholder="Enter your email"
           />
@@ -104,6 +106,7 @@ export default function Register() {
           <input className="input-field px-4 py-1.5"
             {...register("dateOfBirth")}
             type="date"
+            id="dateOfBirth"
           />
 
           {errors.dateOfBirth && <p className="text-red-500 mt-1">{errors.dateOfBirth.message}</p>}
@@ -148,8 +151,9 @@ export default function Register() {
           <div className="relative">
             <input className="input-field px-4 py-1.5 pr-12"
               {...register("password")}
+              id="password"
               type={hidePassword ? "password" : "text"}
-              placeholder="Create a password"
+              placeholder="Enter your password"
             />
             <button type="button"
               onClick={() => setHidePassword(!hidePassword)}>
@@ -169,8 +173,9 @@ export default function Register() {
           <div className="relative">
             <input className="input-field px-4 py-1.5 pr-12"
               {...register("rePassword")}
+              id="rePassword"
               type={hideRePassword ? "password" : "text"}
-              placeholder="Create a password"
+              placeholder="Confirm your password"
             />
             <button type="button"
               onClick={() => setHideRePassword(!hideRePassword)}>
@@ -186,7 +191,7 @@ export default function Register() {
           type="submit"
           className="w-full btn-primary mt-3"
         >
-          {isLoading ? <div className="flex items-center justify-center gap-2"><Spinner color="current" /> ...Creating acount</div> : "Create acount"}
+          {isLoading ? <div className="flex items-center justify-center gap-2"><Spinner color="current" /> Creating acount...</div> : "Create acount"}
 
         </button>
       </form>

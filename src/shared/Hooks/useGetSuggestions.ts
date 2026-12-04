@@ -6,11 +6,11 @@ export default function useGetSuggestions() {
         return api.get("users/suggestions?limit=30")
     }
 
-    const { data: suggestions, isLoading } = useQuery({
+    const { data: suggestions, isLoading, isError } = useQuery({
         queryKey: ["suggestions"],
         queryFn: getSuggestions,
         select: (data) => data.data.data.suggestions
     })
 
-    return {suggestions , isLoading}
+    return { suggestions, isLoading , isError }
 }

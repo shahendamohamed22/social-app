@@ -13,8 +13,8 @@ export default function ReusableModal({ children, isOpened, changeIsOpened, titl
 
 
     return (
-        <Modal isOpen={isOpened} onOpenChange={changeIsOpened}>
-            <Modal.Backdrop >
+       
+            <Modal.Backdrop isOpen={isOpened} onOpenChange={changeIsOpened}>
                 <Modal.Container>
                     <Modal.Dialog className={`sm:max-w-90 ${width || ""}`}>
                         <Modal.CloseTrigger />
@@ -27,6 +27,5 @@ export default function ReusableModal({ children, isOpened, changeIsOpened, titl
                     </Modal.Dialog>
                 </Modal.Container>
             </Modal.Backdrop>
-        </Modal>
     );
 }

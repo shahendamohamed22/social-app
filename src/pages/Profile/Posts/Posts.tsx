@@ -1,12 +1,12 @@
 import type { IPost, IPostsProps } from "../../../interfaces/post"
 import PostCard from "../../../components/cards/posts/PostCard"
 import CreatePost from "../../../components/createPost/CreatePost"
-import { Skeleton } from "@heroui/react"
+import { Skeleton, toast } from "@heroui/react"
 import useUserPosts from "../../../shared/Hooks/PostHooks/useUserPosts"
 
 export default function Posts({ id, isMyProfile }: IPostsProps) {
 
-    const { posts, postIsLoading } = useUserPosts(id);
+    const { posts, postIsLoading, isError } = useUserPosts(id);
 
     if (postIsLoading) {
         return <div className="space-y-4 rounded-2xl bg-card p-4">
@@ -28,11 +28,15 @@ export default function Posts({ id, isMyProfile }: IPostsProps) {
         </div>
     }
 
+    if (isError) {
+        toast.danger("Something went wrong")
+    }
+
     return (
         <>
             {isMyProfile && <CreatePost />}
 
-            {!postIsLoading && posts.length ? (posts.map((post: IPost) => <PostCard key={post._id} post={post} />))
+            {!postIsLoading && posts?.length ? (posts?.map((post: IPost) => <PostCard key={post._id} post={post} />))
                 : <p className="text-paragraph text-center mt-6 font-medium">"There is no posts yet .."</p>}
 
         </>

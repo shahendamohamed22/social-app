@@ -1,10 +1,10 @@
 import { Spinner } from "@heroui/react"
-import useLike from "../../../../shared/Hooks/ActionsHooks/useLike"
 import type { Dispatch, SetStateAction } from "react"
 import type { IUser } from "../../../../interfaces/userProfile"
+import usePostLikes from "../../../../shared/Hooks/PostHooks/usePostLikes"
 
 export default function LikesModal({ setIsLikesModalOpen, postId }: {setIsLikesModalOpen:Dispatch<SetStateAction<boolean>> , postId : string}) {
-    const { postLikes, postLikesLoading } = useLike(postId)
+    const { postLikes, postLikesLoading } = usePostLikes(postId)
 
     return (
         <div

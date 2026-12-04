@@ -1,17 +1,13 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useContext } from "react";
-import { profileContext } from "../../context/MyProfileContext/MyProfileContext";
 
 export default function useInvalidateQueries() {
 
     const client = useQueryClient()
-    const { myProfileData } = useContext(profileContext)
 
     function invalidatePosts(postId?: string) {
         client.invalidateQueries({ queryKey: ["feeds"] });
         client.invalidateQueries({ queryKey: ["posts"] });
-        client.invalidateQueries({ queryKey: ["posts", postId] });
-        client.invalidateQueries({ queryKey: ["posts", myProfileData?._id] });
+        client.invalidateQueries({ queryKey: ["post", postId] });
     }
 
 

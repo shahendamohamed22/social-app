@@ -3,13 +3,13 @@ import type { ILogin } from "../../interfaces/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema } from "../../validation/loginSchema";
 import { loginDefaultValues } from "../../defaultValues/defaultValues";
-import axios, { isAxiosError } from "axios";
-import base_Url from "../../shared/api/baseURL";
+import { isAxiosError } from "axios";
 import { Spinner, toast } from "@heroui/react";
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { authContext } from "../../shared/context/AuthContext/AuthContext";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
+import api from "../../shared/api/axiosRequest";
 
 export default function Login() {
   const [hidePassword, setHidePassword] = useState<boolean>(true)
@@ -28,7 +28,7 @@ export default function Login() {
     try {
       setIsLoading(true);
 
-      const { data } = await axios.post(`${base_Url}users/signin`, formData)
+      const { data } = await api.post(`users/signin`, formData)
 
       toast.success(data.message);
       login(data.data.token)
@@ -38,10 +38,9 @@ export default function Login() {
       }, 1000)
 
     } catch (error) {
-      console.log(error);
+
 
       if (isAxiosError(error)) {
-        console.log(error.response, "error");
         toast.danger(error.response?.data.message)
       }
     } finally {
@@ -63,6 +62,7 @@ export default function Login() {
 
           <input className="input-field px-4 py-1.5"
             type="email"
+            id="email"
             {...register("email")}
             placeholder="Enter your email"
           />
@@ -77,9 +77,10 @@ export default function Login() {
 
           <div className="relative">
             <input className="input-field px-4 py-1.5 pr-12"
+              id="password"
               {...register("password")}
               type={hidePassword ? "password" : "text"}
-              placeholder="Create a password"
+              placeholder="Enter your password"
             />
             <button type="button"
               onClick={() => setHidePassword(!hidePassword)}>
@@ -94,7 +95,7 @@ export default function Login() {
           type="submit"
           className="w-full btn-primary mt-3"
         >
-          {isLoading ? <div className="flex items-center justify-center gap-2"><Spinner color="current" /> ...Signing in</div> : " Sign in"}
+          {isLoading ? <div className="flex items-center justify-center gap-2"><Spinner color="current" /> Signing in...</div> : " Sign in"}
 
         </button>
       </form>
